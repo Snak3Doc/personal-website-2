@@ -1,0 +1,585 @@
+/* ==========================================================================
+   Ben's Portfolio — Glassmorphism Stylesheet
+   Built per plan.md
+   ========================================================================== */
+
+:root {
+  /* Brand gradient accents */
+  --color-blue: #0080FF;
+  --color-violet: #8B00FF;
+  --color-pink: #FF1493;
+  --color-teal: #20B2AA;
+
+  /* Glass surface */
+  --glass-fill: rgba(255, 255, 255, 0.15);
+  --glass-fill-soft: rgba(255, 255, 255, 0.08);
+  --glass-fill-hover: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-blur: 15px;
+  --glass-radius: 20px;
+
+  /* Text on glass */
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.68);
+
+  /* Background gradient (soft, multi-point glow built from the 4 accents,
+     matching the reference: muted violet wash with color pooling in
+     specific spots rather than a hard diagonal blend) */
+  --bg-gradient:
+    radial-gradient(circle at 12% 15%, rgba(0, 128, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(139, 0, 255, 0.3) 0%, transparent 42%),
+    radial-gradient(circle at 90% 88%, rgba(255, 20, 147, 0.4) 0%, transparent 48%),
+    radial-gradient(circle at 15% 90%, rgba(32, 178, 170, 0.22) 0%, transparent 42%),
+    linear-gradient(160deg, #5b5490 0%, #6b5a8f 50%, #5f5490 100%);
+
+  /* Type */
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --header-height: 76px;
+  --content-max-width: 1100px;
+}
+
+/* ==========================================================================
+   Reset / base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed, viewport-wide image backdrop. Lives on its own pseudo-element (not
+   background-attachment: fixed on body itself) so it can stay put while the
+   gradient behind it scrolls normally with the page — and so it doesn't
+   suffer the well-known background-attachment: fixed bugs on iOS Safari. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('assets/ai_coding_background.png') center / cover no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Reusable glass classes
+   ========================================================================== */
+
+.glass {
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+}
+
+.glass--soft {
+  background: var(--glass-fill-soft);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass--soft {
+    background: rgba(30, 20, 60, 0.55);
+  }
+}
+
+/* ==========================================================================
+   Header / Navigation
+   ========================================================================== */
+
+#site-header {
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  margin: 16px auto 0;
+  max-width: var(--content-max-width);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: 0 10px 30px rgba(10, 12, 24, 0.16);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+#main-nav .nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background: var(--glass-fill-hover);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: var(--text-primary);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero {
+  max-width: var(--content-max-width);
+  margin: 16px auto;
+  padding: 125px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  border-radius: var(--glass-radius);
+  /* No background of its own now — the page-wide fixed image + gradient
+     backdrop (see body / body::before) shows straight through here. */
+}
+
+.hero-image-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-image {
+  width: 100%;
+  border-radius: var(--glass-radius);
+}
+
+.hero-content {
+  flex: 0 1 607px;
+  max-width: 100%;
+  padding: 40px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-heading {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hero-paragraph {
+  margin: 0 0 28px;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.hero-cta-button {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--glass-fill-soft);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-cta-button:hover {
+  background: var(--glass-fill-hover);
+  transform: translateY(-1px);
+}
+
+.hero-cta-button:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Content Sections (Portfolio / About Me)
+   ========================================================================== */
+
+.content-section {
+  max-width: var(--content-max-width);
+  margin: 0 auto 56px;
+  padding: 0 24px;
+}
+
+.section-heading {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  opacity: 0.9;
+  text-align: center;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  min-height: 120px;
+  padding: 24px;
+  background: transparent;
+  border: none;
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  min-height: 220px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: 0 12px 30px rgba(10, 12, 24, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-3px);
+  background: var(--glass-fill-hover);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.portfolio-card h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.portfolio-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.portfolio-button {
+  margin-top: auto;
+  width: fit-content;
+  padding: 9px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-fill-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.portfolio-button:hover {
+  background: var(--glass-fill-hover);
+  transform: translateY(-1px);
+}
+
+#portfolio-section {
+  padding: 24px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+}
+
+.aboutme-content {
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--text-secondary);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(140px, auto);
+  gap: 16px;
+  border-radius: 24px;
+}
+
+.bento-box {
+  grid-column: span 1;
+  grid-row: span 1;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: 0 12px 30px rgba(10, 12, 24, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bento-box--small-centered {
+  text-align: center;
+}
+
+.bento-box--small-centered h3,
+.bento-box--small-centered p {
+  margin: 0;
+}
+
+/* Every bento box except the large About Me one: center its contents
+   both horizontally and vertically, so h3 + p sit in the middle of the
+   box regardless of box size or shape (small, wide, or stat). */
+.bento-box:not(.bento-box--large) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* In every bento box except the large About Me one, the label (h3) stays
+   small and the value (p) becomes the standout element — larger and
+   bolder than the heading above it. */
+.bento-box:not(.bento-box--large) h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bento-box:not(.bento-box--large) p {
+  margin: 6px 0 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.bento-box:not(.bento-box--large) p + p {
+  margin-top: 2px;
+}
+
+/* Apps Built / APIs Used / Database Connections: a single big number
+   should dominate and fill the box, so it gets its own larger scale.
+   Chained as .bento-box.bento-box--stat to match the specificity of the
+   general ":not(.bento-box--large) p" rule above (which counts as two
+   classes) — otherwise that rule silently wins despite coming first. */
+.bento-box.bento-box--stat p {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  line-height: 1;
+  margin-top: 10px;
+}
+
+
+.bento-box:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: var(--glass-fill-hover);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.bento-box--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-box--wide {
+  grid-column: span 2;
+  grid-row: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#aboutme-section {
+  padding: 24px;
+}
+
+/* ==========================================================================
+   Footer / Contact Section
+   ========================================================================== */
+
+.site-footer {
+  max-width: var(--content-max-width);
+  margin: 0 auto 40px;
+  padding: 32px 24px;
+}
+
+.site-footer .section-heading {
+  margin-bottom: 16px;
+}
+
+.contact-content {
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.contact-content p,
+.contact-content a {
+  margin: 0;
+}
+
+.contact-content a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-content a:hover {
+  text-decoration: underline;
+}
+
+#contact-section {
+  padding: 24px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  #site-header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    top: 8px;
+  }
+
+  #main-nav .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    flex-direction: column;
+    margin: 40px auto;
+    gap: 28px;
+  }
+
+  .hero-content {
+    padding: 28px;
+  }
+
+  .content-section,
+  .site-footer {
+    padding: 0 16px;
+    margin-bottom: 40px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-box--large,
+  .bento-box--wide {
+    grid-column: span 2;
+  }
+
+  .bento-box--large {
+    grid-row: span 1;
+  }
+}
